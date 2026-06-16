@@ -7,6 +7,13 @@ nodeLinker: hoisted
 
 autoInstallPeers: true
 
+# RN 0.81 / Expo SDK 54 는 react 19.1.0 을 정확히 요구한다.
+# autoInstallPeers 가 일부 패키지에 react@19.2.x 를 중첩 설치해 renderer 와 버전 충돌(런타임 크래시)을
+# 일으키므로, 트리 전체의 react/react-dom 을 19.1.0 으로 강제한다.
+overrides:
+  react: 19.1.0
+  react-dom: 19.1.0
+
 # pnpm 11: allow native/post-install build scripts for these trusted deps.
 # Leaving any of these unapproved makes `pnpm install` exit 1 (ERR_PNPM_IGNORED_BUILDS),
 # which in turn breaks Nx's dependency-status check.
@@ -19,3 +26,7 @@ allowBuilds:
   '@swc/core': true
   '@parcel/watcher': true
   less: true
+  '@prisma/engines': true
+  prisma: true
+  '@prisma/client': true
+  '@scarf/scarf': false

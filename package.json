@@ -2,7 +2,12 @@
   "name": "@money-graphy/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "infra": "docker compose up -d",
+    "dev": "concurrently -k -n API,APP -c blue,magenta \"nx serve api\" \"nx run @money-graphy/mobile:start\"",
+    "dev-ios": "concurrently -k -n API,iOS -c blue,magenta \"nx serve api\" \"nx run @money-graphy/mobile:start --ios\"",
+    "dev-android": "concurrently -k -n API,AND -c blue,green \"nx serve api\" \"nx run @money-graphy/mobile:start --android\""
+  },
   "private": true,
   "dependencies": {
     "@expo/metro-config": "~54.0.9",
@@ -10,6 +15,8 @@
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "@qdrant/js-client-rest": "^1.18.0",
+    "cheerio": "^1.2.0",
     "expo": "~54.0.0",
     "expo-splash-screen": "~31.0.11",
     "expo-status-bar": "~3.0.8",
@@ -41,6 +48,7 @@
     "@types/node": "20.19.9",
     "@types/react": "^19.1.0",
     "babel-preset-expo": "~54.0.7",
+    "concurrently": "^10.0.3",
     "metro-config": "~0.83.0",
     "metro-resolver": "~0.83.0",
     "nx": "22.7.5",

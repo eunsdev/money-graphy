@@ -8,6 +8,15 @@ out-tsc
 # dependencies
 node_modules
 
+# env (로컬 비밀값). .env.example 만 커밋한다.
+.env
+.env.local
+*.env
+!.env.example
+
+# Prisma 생성 클라이언트
+apps/api/src/generated
+
 # IDEs and editors
 /.idea
 .project
