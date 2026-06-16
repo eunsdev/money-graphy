@@ -1,0 +1,21 @@
+packages:
+  - "apps/*"
+  - "libs/*"
+
+# Expo / React Native + Metro require a flat (hoisted) node_modules layout.
+nodeLinker: hoisted
+
+autoInstallPeers: true
+
+# pnpm 11: allow native/post-install build scripts for these trusted deps.
+# Leaving any of these unapproved makes `pnpm install` exit 1 (ERR_PNPM_IGNORED_BUILDS),
+# which in turn breaks Nx's dependency-status check.
+allowBuilds:
+  detox: true
+  dtrace-provider: true
+  nx: true
+  unrs-resolver: true
+  esbuild: true
+  '@swc/core': true
+  '@parcel/watcher': true
+  less: true
